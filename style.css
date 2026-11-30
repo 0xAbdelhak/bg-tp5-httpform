@@ -1,0 +1,378 @@
+/* Variables de thème */
+:root {
+    --bg-dark: #0f1117;
+    --bg-radial: #1b2030;
+    --card-surface: #171b26;
+    --section-surface: #1e2433;
+    --input-bg: #121620;
+    --border-subtle: #2d3548;
+    --accent-gold: #e5a93c;
+    --accent-gold-hover: #f2bc57;
+    --accent-crimson: #c92a42;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, var(--bg-radial) 0%, var(--bg-dark) 100%);
+    color: var(--text-primary);
+    line-height: 1.55;
+    padding: 36px 16px;
+    min-height: 100vh;
+}
+
+.mt-16 {
+    margin-top: 16px;
+}
+
+/* Carte principale */
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* En-tête cinéma */
+.card-header {
+    background: linear-gradient(125deg, #1f1726 0%, #3a1525 55%, #191d2b 100%);
+    border-bottom: 2px solid var(--accent-gold);
+    text-align: center;
+    padding: 38px 28px 32px;
+    position: relative;
+}
+
+.season-badge {
+    display: inline-block;
+    background-color: rgba(229, 169, 60, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid rgba(229, 169, 60, 0.4);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.card-header h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.card-header .subtitle {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+}
+
+.card-header .description {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* Formulaire & Sections */
+.cinepass-form {
+    padding: 30px 32px 36px;
+}
+
+.form-section {
+    background-color: var(--section-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+}
+
+.form-section h2 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #ffffff;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Grilles */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.grid-2 .form-group {
+    margin-bottom: 0;
+}
+
+.form-group > label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 7px;
+}
+
+/* Champs de saisie */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+input[type="month"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+input[type="week"],
+input[type="datetime-local"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 13px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color-scheme: dark;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.18);
+}
+
+select[multiple] {
+    padding: 6px;
+}
+
+select[multiple] option {
+    padding: 7px 10px;
+    border-radius: 5px;
+    margin-bottom: 2px;
+}
+
+select[multiple] option:checked {
+    background-color: var(--accent-gold);
+    color: #0f1117;
+    font-weight: 600;
+}
+
+/* Cartes Radio & Checkbox */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.option-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.87rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
+}
+
+.option-card:hover {
+    border-color: var(--accent-gold);
+    background-color: rgba(229, 169, 60, 0.08);
+}
+
+.option-card input[type="radio"],
+.option-card input[type="checkbox"] {
+    accent-color: var(--accent-gold);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Curseur de fréquence */
+.range-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-subtle);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent-gold);
+    cursor: pointer;
+}
+
+.range-badge {
+    background-color: var(--accent-gold);
+    color: #0f1117;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 2px 10px;
+    border-radius: 12px;
+    min-width: 34px;
+    text-align: center;
+}
+
+.range-wrapper span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Sélecteur de couleur */
+.color-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+input[type="color"] {
+    width: 54px;
+    height: 38px;
+    padding: 3px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    cursor: pointer;
+}
+
+.color-hint {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+/* Zone de dépôt de fichiers */
+.file-drop-zone {
+    width: 100%;
+    border: 2px dashed var(--border-subtle);
+    border-radius: 8px;
+    padding: 14px;
+    background-color: var(--input-bg);
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.file-drop-zone:hover {
+    border-color: var(--accent-gold);
+    background-color: rgba(229, 169, 60, 0.06);
+}
+
+input[type="file"] {
+    width: 100%;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: var(--section-surface);
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin-right: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: var(--accent-gold);
+    color: #0f1117;
+}
+
+/* Note parrainage */
+.referral-note {
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    margin-top: 10px;
+    opacity: 0.85;
+}
+
+/* Bouton Submit */
+.submit-wrapper {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, #d48c1c 100%);
+    color: #0f1117;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 40px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(229, 169, 60, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, var(--accent-gold-hover) 0%, #e59b28 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(229, 169, 60, 0.42);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+    .grid-2,
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cinepass-form {
+        padding: 20px 18px 28px;
+    }
+}
